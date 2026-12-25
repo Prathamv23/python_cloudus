@@ -30,9 +30,9 @@ pip install -r requirements.txt
 ## Run and type check
 
 ```
-python exercise1.py
-python exercise2.py
-python exercise3.py
-python exercise4.py
+python -m exercise1.py
+python -m exercise2.py
+python -m exercise3.py
+python -m exercise4.py
 mypy --strict models.py exercise1.py exercise2.py exercise3.py exercise4.py
 ```
