@@ -13,3 +13,26 @@ FastAPI uses type hints to:
 - Return errors for invalid input.
 
 **In simple words:** Type hints help developers understand code, while FastAPI uses them to validate and document API requests.
+
+## 3. List vs tuple
+
+A list can be changed after creation; a tuple cannot. I would choose a tuple for fixed values, such as the allowed priorities ("Low", "Medium", "High"), so they can't be changed by accident. A tuple of hashable values can also be a dictionary key, but a list can't.
+
+## Setup
+
+```
+python -m venv .venv
+.venv\Scripts\Activate.ps1        # Windows PowerShell
+source .venv/bin/activate         # macOS / Linux
+pip install -r requirements.txt
+```
+
+## Run and type check
+
+```
+python exercise1.py
+python exercise2.py
+python exercise3.py
+python exercise4.py
+mypy --strict models.py exercise1.py exercise2.py exercise3.py exercise4.py
+```

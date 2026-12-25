@@ -1,4 +1,5 @@
-from abc import ABC,abstractmethod
+from abc import ABC, abstractmethod
+
 
 class Notification(ABC):
 
@@ -6,10 +7,12 @@ class Notification(ABC):
     def send(self) -> None:
         pass
 
+
 class EmailNotification(Notification):
 
     def send(self) -> None:
         print("Email sent")
+
 
 class SmsNotification(Notification):
 
@@ -19,6 +22,7 @@ class SmsNotification(Notification):
 
 def send_notification(notification: Notification) -> None:
     notification.send()
+
 
 email = EmailNotification()
 sms = SmsNotification()

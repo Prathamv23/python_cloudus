@@ -1,17 +1,8 @@
 from datetime import datetime, timedelta
 
-class Ticket:
-    def __init__(self, ticket_id, subject, priority, status, created_date):
-        self.ticket_id = ticket_id
-        self.subject = subject
-        self.priority = priority
-        self.status = status
-        self.created_date = created_date
+from models import Ticket
 
-    def display(self):
-        print(f"{self.ticket_id} | {self.subject} | {self.priority} | {self.status} | {self.created_date}")
-
-today = datetime.now()
+today = datetime(2026, 12, 24)
 
 tickets: list[Ticket] = [
     Ticket(101, "Login issue", "High", "Open", today - timedelta(days=1)),
@@ -33,19 +24,17 @@ tickets: list[Ticket] = [
     Ticket(117, "Search issue", "Low", "Open", today - timedelta(days=17)),
     Ticket(118, "Session expired", "Medium", "Closed", today - timedelta(days=18)),
     Ticket(119, "App crash", "High", "Open", today - timedelta(days=19)),
-    Ticket(120, "Dashboard issue", "Low", "Open", today - timedelta(days=20))
+    Ticket(120, "Dashboard issue", "Low", "Open", today - timedelta(days=20)),
 ]
 
+
 def get_open_tickets(tickets: list[Ticket]) -> list[Ticket]:
-    open_tickets = []
-    for ticket in tickets:
-        if ticket.status == 'Open':
-            open_tickets.append(ticket)
+    return [ticket for ticket in tickets if ticket.status == "Open"]
 
-    return open_tickets
 
-def count_open_tickets() -> int:
-    return len(open_ticket)
+def count_open_tickets(open_tickets: list[Ticket]) -> int:
+    return len(open_tickets)
+
 
 def group_by_priority(tickets: list[Ticket]) -> dict[str, list[Ticket]]:
     grouped_tickets: dict[str, list[Ticket]] = {}
@@ -57,30 +46,25 @@ def group_by_priority(tickets: list[Ticket]) -> dict[str, list[Ticket]]:
 
     return grouped_tickets
 
+
 def sort_by_created_date(tickets: list[Ticket]) -> list[Ticket]:
-    return sorted(tickets, key=lambda ticket: ticket.created_date)
-
-#function calling started
-
-open_ticket = get_open_tickets(tickets)
-
-for ticket in open_ticket:
-    ticket.display()
-
-print(f"Total open ticket = {count_open_tickets()}")
+    return sorted(tickets, key=lambda ticket: ticket.created_at)
 
 
-print("Grouped by priority")
-grouped_tickets = group_by_priority(tickets)
+# Function calls
+open_tickets = get_open_tickets(tickets)
 
-for priority, priority_tickets in grouped_tickets.items():
+for ticket in open_tickets:
+    print(ticket.summary())
+
+print(f"\nTotal open tickets = {count_open_tickets(open_tickets)}")
+
+print("\nGrouped by priority")
+for priority, priority_tickets in group_by_priority(tickets).items():
     print(f"\n{priority}:")
     for ticket in priority_tickets:
-        ticket.display()
+        print(ticket.summary())
 
-print("sort by date")
-
-sort_date = sort_by_created_date(tickets)
-
-for ticket in sort_date:
-    ticket.display()
+print("\nSorted by date")
+for ticket in sort_by_created_date(tickets):
+    print(ticket.summary())

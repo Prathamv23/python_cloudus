@@ -1,22 +1,14 @@
-from exercise1 import Ticket
-class Agent:
-    def __init__(self, name: str, agent_id: int) -> None:
-        self.name = name
-        self.agent_id = agent_id
+from datetime import datetime
 
-# class Ticket:
-#     def __init__(self, subject: str, assigned_agent : Agent | None = None):
-#         self.subject = subject
-#         self.assigned_agent = assigned_agent
+from models import Agent, Ticket
 
-my_agent = Agent("Pratham",101)
+agent1 = Agent("Pratham", 101)
+agent2 = Agent("Riya", 102)
 
-my_ticket = Ticket("Login issues",my_agent)
+ticket = Ticket(1, "Login issue", "High", "Open", datetime(2026, 12, 24))
 
-print(my_ticket.assigned_agent.name)
-print(my_ticket.subject)
-        
-        
+agent1.assign_ticket(ticket)
 
-
-
+if ticket.assigned_agent is not None:
+    print(f"{ticket.subject} is assigned to {ticket.assigned_agent.name}")
+  
