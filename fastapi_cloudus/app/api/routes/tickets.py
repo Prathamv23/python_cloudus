@@ -1,0 +1,42 @@
+from fastapi import APIRouter,status,HTTPException,Response
+from schemas.tickets import TicketOut,TicketCreate,TicketUpdate
+from crud.tickets import create_ticket,show_ticket,show_tickets,update_ticket,delete_ticket
+
+router = APIRouter()
+
+@router.post("/",response_model = TicketOut, status_code=status.HTTP_201_CREATED)
+def post_ticket(ticket:TicketCreate):
+    return create_ticket(ticket)
+
+@router.get("/",response_model=list[TicketOut])
+def get_tickets():
+    return show_tickets()
+
+@router.get("/{ticket_id}",response_model=TicketOut)
+def get_ticket(ticket_id:int):
+    ticket = show_ticket(ticket_id)
+    if ticket is not None:
+        return ticket
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ticket not exist")
+
+@router.patch("/{ticket_id}",response_model=TicketOut)
+def patch_ticket(ticket:TicketUpdate,ticket_id:int):
+    tick = update_ticket(ticket_id,ticket)
+    if tick is not None:
+        return tick
+    raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Ticket not found"
+        )
+
+@router.delete("/{ticket_id}", status_code=status.HTTP_204_NO_CONTENT)
+def remove_ticket(ticket_id: int):
+    deleted_ticket = delete_ticket(ticket_id)
+
+    if deleted_ticket is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Ticket not found"
+        )
+
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
