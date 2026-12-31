@@ -1,6 +1,7 @@
 from fastapi import APIRouter,status,HTTPException,Response
-from schemas.tickets import TicketOut,TicketCreate,TicketUpdate
-from crud.tickets import create_ticket,show_ticket,show_tickets,update_ticket,delete_ticket
+from app.schemas.tickets import TicketOut,TicketCreate,TicketUpdate
+from typing import Literal
+from app.crud.tickets import create_ticket,show_ticket,show_tickets,update_ticket,delete_ticket
 
 router = APIRouter()
 
@@ -9,8 +10,11 @@ def post_ticket(ticket:TicketCreate):
     return create_ticket(ticket)
 
 @router.get("/",response_model=list[TicketOut])
-def get_tickets():
-    return show_tickets()
+def get_tickets(
+    priority: Literal["low", "medium", "high"] | None = None,
+    status: Literal["open", "in_progress", "closed"] | None = None,
+):
+    return show_tickets(priority,status)
 
 @router.get("/{ticket_id}",response_model=TicketOut)
 def get_ticket(ticket_id:int):
@@ -21,6 +25,11 @@ def get_ticket(ticket_id:int):
 
 @router.patch("/{ticket_id}",response_model=TicketOut)
 def patch_ticket(ticket:TicketUpdate,ticket_id:int):
+    if not ticket.model_fields_set:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="At least one field must be provided"
+        )
     tick = update_ticket(ticket_id,ticket)
     if tick is not None:
         return tick
