@@ -6,7 +6,7 @@ from app.db.session import Base, engine
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="Task API",
+    title="Service Desk API",
     description="Cloudus Infotech — FastAPI training template",
     version="1.0.0",
 )
@@ -14,7 +14,7 @@ app = FastAPI(
 # All Routes 
 app.include_router(auth.router)
 app.include_router(tasks.router)
-app.include_router(tickets.router, prefix="/tickets", tags=["Ticket"])
+app.include_router(tickets.router)
 
 # Health check endpoint
 @app.get("/health")

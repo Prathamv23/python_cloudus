@@ -1,11 +1,12 @@
-from app.schemas.tickets import TicketCreate, TicketUpdate
+from app.schemas.tickets import TicketCreate, TicketUpdate, Priority, Status
+from typing import Any
 from datetime import datetime
 
-tickets = []
-next_ticket_id = 1
+tickets: list[dict[str, Any]] = []
+next_ticket_id : int = 1
 
 # Create ticket function
-def create_ticket(ticket: TicketCreate):
+def create_ticket(ticket: TicketCreate) -> dict[str, Any]:
     global next_ticket_id
 
     ticket_data = ticket.model_dump()
@@ -21,7 +22,7 @@ def create_ticket(ticket: TicketCreate):
     return ticket_data
 
 # Show all tickets function with filter option on priority and status 
-def show_tickets(priority: str | None = None, status: str | None = None):
+def show_tickets(priority: Priority | None = None, status: Status | None = None) -> list[dict[str, Any]]:
     filtered_tickets = tickets
 
     if priority is not None:
@@ -39,7 +40,7 @@ def show_tickets(priority: str | None = None, status: str | None = None):
     return filtered_tickets
 
 # Show one ticket by it's id
-def show_ticket(ticket_id: int):
+def show_ticket(ticket_id: int) -> dict[str, Any] | None:
     for ticket in tickets:
         if ticket["id"] == ticket_id:
             return ticket
@@ -47,7 +48,7 @@ def show_ticket(ticket_id: int):
     return None
 
 # Update the ticket by id it also partial updation 
-def update_ticket(ticket_id: int, ticket_u: TicketUpdate):
+def update_ticket(ticket_id: int, ticket_u: TicketUpdate) -> dict[str, Any] | None:
     for ticket in tickets:
         if ticket["id"] == ticket_id:
             update_data = ticket_u.model_dump(exclude_unset=True)
@@ -57,7 +58,7 @@ def update_ticket(ticket_id: int, ticket_u: TicketUpdate):
     return None
 
 # Delete ticket function
-def delete_ticket(ticket_id: int):
+def delete_ticket(ticket_id: int) -> dict[str, Any] | None:
     for index, ticket in enumerate(tickets):
         if ticket["id"] == ticket_id:
             return tickets.pop(index)
