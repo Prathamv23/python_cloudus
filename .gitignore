@@ -3,3 +3,6 @@ __pycache__/
 week_9.zip
 fastapi-template/
 fastapi_cloudus/.gitignore
+*.db
+*.pyc
+.pytest_cache/
